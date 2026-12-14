@@ -62,8 +62,8 @@
 
             @can('loans.create')
                 <a href="{{ route('loans.create') }}"
-                   class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition-colors">
-                    <i data-lucide="plus" class="w-4 h-4"></i>
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition-colors">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                     <span>New Loan</span>
                 </a>
             @endcan
@@ -85,87 +85,90 @@
     @endif
 
     {{-- KPI Cards (Dashboard Grade) --}}
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.3fr_1.3fr_1.3fr_0.85fr_0.85fr] gap-3">
         {{-- Total Loan Portfolio --}}
-        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Portfolio</span>
-                <div class="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center flex-shrink-0">
-                    <i data-lucide="wallet" class="w-4 h-4"></i>
+        <div class="min-w-0 overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-3.5 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Total Portfolio</span>
+                <div class="w-7 h-7 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
                 </div>
             </div>
-            <div class="mt-3">
-                <div class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 font-mono">
-                    {{ $fmt0($stats['total_loans'] ?? 0) }}
-                    <span class="text-xs font-medium text-slate-400 font-sans">RWF</span>
+            <div class="mt-2.5 min-w-0">
+                <div class="flex items-baseline flex-wrap gap-x-1 text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 font-mono tabular-nums leading-snug"
+                     title="{{ $fmt2($stats['total_loans'] ?? 0) }} RWF">
+                    <span>{{ $fmt0($stats['total_loans'] ?? 0) }}</span>
+                    <span class="text-[11px] font-medium text-slate-400 font-sans">RWF</span>
                 </div>
-                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Total principal value</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Total principal value</div>
             </div>
         </div>
 
         {{-- Repaid / Settled Loans --}}
-        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Settled & Paid</span>
-                <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
-                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+        <div class="min-w-0 overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-3.5 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Settled & Paid</span>
+                <div class="w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
                 </div>
             </div>
-            <div class="mt-3">
-                <div class="text-2xl font-bold tracking-tight text-emerald-600 dark:text-emerald-400 font-mono">
-                    {{ $fmt0($stats['paid_loans'] ?? 0) }}
-                    <span class="text-xs font-medium text-slate-400 font-sans">RWF</span>
+            <div class="mt-2.5 min-w-0">
+                <div class="flex items-baseline flex-wrap gap-x-1 text-base sm:text-lg font-bold tracking-tight text-emerald-600 dark:text-emerald-400 font-mono tabular-nums leading-snug"
+                     title="{{ $fmt2($stats['paid_loans'] ?? 0) }} RWF">
+                    <span>{{ $fmt0($stats['paid_loans'] ?? 0) }}</span>
+                    <span class="text-[11px] font-medium text-slate-400 font-sans">RWF</span>
                 </div>
-                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Principal settled</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Principal settled</div>
             </div>
         </div>
 
         {{-- Outstanding / Pending Debt --}}
-        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Pending Debt</span>
-                <div class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center flex-shrink-0">
-                    <i data-lucide="clock" class="w-4 h-4"></i>
+        <div class="min-w-0 overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-3.5 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Pending Debt</span>
+                <div class="w-7 h-7 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="clock" class="w-3.5 h-3.5"></i>
                 </div>
             </div>
-            <div class="mt-3">
-                <div class="text-2xl font-bold tracking-tight text-amber-600 dark:text-amber-400 font-mono">
-                    {{ $fmt0($stats['pending_loans'] ?? 0) }}
-                    <span class="text-xs font-medium text-slate-400 font-sans">RWF</span>
+            <div class="mt-2.5 min-w-0">
+                <div class="flex items-baseline flex-wrap gap-x-1 text-base sm:text-lg font-bold tracking-tight text-amber-600 dark:text-amber-400 font-mono tabular-nums leading-snug"
+                     title="{{ $fmt2($stats['pending_loans'] ?? 0) }} RWF">
+                    <span>{{ $fmt0($stats['pending_loans'] ?? 0) }}</span>
+                    <span class="text-[11px] font-medium text-slate-400 font-sans">RWF</span>
                 </div>
-                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Unsettled principal</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Unsettled principal</div>
             </div>
         </div>
 
         {{-- Loans Given (Receivables) --}}
-        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Loans Given</span>
-                <div class="w-8 h-8 rounded-lg bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center flex-shrink-0">
-                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        <div class="min-w-0 overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-3.5 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Loans Given</span>
+                <div class="w-7 h-7 rounded-lg bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </div>
             </div>
-            <div class="mt-3">
-                <div class="text-2xl font-bold tracking-tight text-sky-600 dark:text-sky-400 font-mono">
+            <div class="mt-2.5 min-w-0">
+                <div class="text-base sm:text-lg font-bold tracking-tight text-sky-600 dark:text-sky-400 font-mono tabular-nums leading-snug">
                     {{ $fmt0($stats['count_given'] ?? 0) }}
                 </div>
-                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Receivables from customers</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Receivables</div>
             </div>
         </div>
 
         {{-- Loans Taken (Payables) --}}
-        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Loans Taken</span>
-                <div class="w-8 h-8 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center flex-shrink-0">
-                    <i data-lucide="arrow-down-left" class="w-4 h-4"></i>
+        <div class="min-w-0 overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-3.5 shadow-2xs hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Loans Taken</span>
+                <div class="w-7 h-7 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="arrow-down-left" class="w-3.5 h-3.5"></i>
                 </div>
             </div>
-            <div class="mt-3">
-                <div class="text-2xl font-bold tracking-tight text-purple-600 dark:text-purple-400 font-mono">
+            <div class="mt-2.5 min-w-0">
+                <div class="text-base sm:text-lg font-bold tracking-tight text-purple-600 dark:text-purple-400 font-mono tabular-nums leading-snug">
                     {{ $fmt0($stats['count_taken'] ?? 0) }}
                 </div>
-                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Payables to suppliers</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Payables</div>
             </div>
         </div>
     </div>
@@ -349,16 +352,16 @@
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
                 <thead>
-                    <tr class="border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 text-[11px] font-semibold uppercase tracking-wider">
-                        <th class="py-3 px-4"># ID / Date</th>
-                        <th class="py-3 px-4">Type</th>
-                        <th class="py-3 px-4">Counterparty</th>
-                        <th class="py-3 px-4 text-right">Principal</th>
-                        <th class="py-3 px-4 text-right">Paid & Progress</th>
-                        <th class="py-3 px-4 text-right">Remaining Debt</th>
-                        <th class="py-3 px-4">Due Date & Terms</th>
-                        <th class="py-3 px-4 text-center">Status</th>
-                        <th class="py-3 px-4 text-right">Actions</th>
+                    <tr class="border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap">
+                        <th class="py-2.5 px-3"># ID / Date</th>
+                        <th class="py-2.5 px-3">Type</th>
+                        <th class="py-2.5 px-3">Counterparty</th>
+                        <th class="py-2.5 px-3 text-right">Principal</th>
+                        <th class="py-2.5 px-3 text-right">Paid & Progress</th>
+                        <th class="py-2.5 px-3 text-right">Remaining</th>
+                        <th class="py-2.5 px-3">Due Date</th>
+                        <th class="py-2.5 px-3 text-center">Status</th>
+                        <th class="py-2.5 px-3 text-right">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80">
@@ -379,7 +382,7 @@
 
                         <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors {{ $isOverdue ? 'bg-rose-500/5' : '' }}">
                             {{-- ID & Date --}}
-                            <td class="py-3 px-4">
+                            <td class="py-2.5 px-3 whitespace-nowrap">
                                 <div class="font-mono font-bold text-slate-900 dark:text-slate-100">
                                     <a href="{{ route('loans.show', $loan) }}" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
                                         #{{ $loan->id }}
@@ -391,80 +394,82 @@
                             </td>
 
                             {{-- Type --}}
-                            <td class="py-3 px-4 whitespace-nowrap">
+                            <td class="py-2.5 px-3 whitespace-nowrap">
                                 @if($loan->type === 'given')
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60"
+                                          title="Receivable — Given to Customer">
                                         <i data-lucide="arrow-up-right" class="w-3 h-3 text-sky-500"></i>
-                                        <span>Given (Receivable)</span>
+                                        <span>Given</span>
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60"
+                                          title="Payable — Taken from Supplier">
                                         <i data-lucide="arrow-down-left" class="w-3 h-3 text-purple-500"></i>
-                                        <span>Taken (Payable)</span>
+                                        <span>Taken</span>
                                     </span>
                                 @endif
                             </td>
 
                             {{-- Counterparty --}}
-                            <td class="py-3 px-4">
+                            <td class="py-2.5 px-3">
                                 @if ($loan->type === 'given')
-                                    <div class="flex items-center gap-2">
-                                        <div class="w-7 h-7 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center flex-shrink-0">
+                                    <div class="flex items-center gap-2 min-w-0 max-w-[165px]">
+                                        <div class="w-6 h-6 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center flex-shrink-0">
                                             <i data-lucide="user" class="w-3.5 h-3.5"></i>
                                         </div>
                                         <div class="min-w-0">
-                                            <div class="font-semibold text-slate-800 dark:text-slate-200 truncate">
+                                            <div class="font-semibold text-slate-800 dark:text-slate-200 truncate" title="{{ $loan->customer->name ?? 'Direct Client' }}">
                                                 {{ $loan->customer->name ?? 'Direct Client' }}
                                             </div>
                                             <div class="text-[10px] text-slate-400 uppercase tracking-wider">Customer</div>
                                         </div>
                                     </div>
                                 @else
-                                    <div class="flex items-center gap-2">
-                                        <div class="w-7 h-7 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center flex-shrink-0">
+                                    <div class="flex items-center gap-2 min-w-0 max-w-[165px]">
+                                        <div class="w-6 h-6 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center flex-shrink-0">
                                             <i data-lucide="truck" class="w-3.5 h-3.5"></i>
                                         </div>
                                         <div class="min-w-0">
-                                            <div class="font-semibold text-slate-800 dark:text-slate-200 truncate">
+                                            <div class="font-semibold text-slate-800 dark:text-slate-200 truncate" title="{{ $loan->supplier->name ?? 'Direct Supplier' }}">
                                                 {{ $loan->supplier->name ?? 'Direct Supplier' }}
                                             </div>
-                                            <div class="text-[10px] text-slate-400 uppercase tracking-wider">Supplier / Lender</div>
+                                            <div class="text-[10px] text-slate-400 uppercase tracking-wider">Supplier</div>
                                         </div>
                                     </div>
                                 @endif
                             </td>
 
                             {{-- Principal Amount --}}
-                            <td class="py-3 px-4 text-right whitespace-nowrap">
-                                <span class="font-mono font-bold text-slate-900 dark:text-slate-100 text-sm">
+                            <td class="py-2.5 px-3 text-right whitespace-nowrap">
+                                <span class="font-mono font-bold text-slate-900 dark:text-slate-100 text-xs tabular-nums">
                                     {{ $fmt0($loan->amount) }}
                                 </span>
                                 <span class="text-[10px] font-medium text-slate-400 ml-0.5">RWF</span>
                             </td>
 
                             {{-- Paid & Progress --}}
-                            <td class="py-3 px-4 text-right whitespace-nowrap">
-                                <div class="flex items-center justify-end gap-1.5 font-mono">
-                                    <span class="font-semibold text-slate-800 dark:text-slate-200">{{ $fmt0($paid) }}</span>
-                                    <span class="text-[10px] px-1.5 py-0.2 rounded font-sans font-semibold {{ $progress >= 100 ? 'bg-emerald-500/10 text-emerald-600' : 'bg-slate-100 dark:bg-slate-800 text-slate-500' }}">
+                            <td class="py-2.5 px-3 text-right whitespace-nowrap">
+                                <div class="flex items-center justify-end gap-1.5 font-mono tabular-nums">
+                                    <span class="font-semibold text-slate-800 dark:text-slate-200 text-xs">{{ $fmt0($paid) }}</span>
+                                    <span class="text-[10px] px-1.5 py-0.5 rounded font-sans font-semibold leading-none {{ $progress >= 100 ? 'bg-emerald-500/10 text-emerald-600' : 'bg-slate-100 dark:bg-slate-800 text-slate-500' }}">
                                         {{ $progress }}%
                                     </span>
                                 </div>
-                                <div class="mt-1 w-28 ml-auto bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                <div class="mt-1 w-20 ml-auto bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
                                     <div class="{{ $remaining <= 0 ? 'bg-emerald-500' : 'bg-indigo-600' }} h-1.5 rounded-full transition-all duration-300"
                                          style="width: {{ $progress }}%"></div>
                                 </div>
                             </td>
 
                             {{-- Remaining Debt --}}
-                            <td class="py-3 px-4 text-right whitespace-nowrap">
+                            <td class="py-2.5 px-3 text-right whitespace-nowrap">
                                 @if($remaining <= 0)
-                                    <span class="inline-flex items-center gap-1 font-mono font-semibold text-emerald-600 dark:text-emerald-400">
+                                    <span class="inline-flex items-center gap-1 font-mono font-semibold text-emerald-600 dark:text-emerald-400 text-xs">
                                         <i data-lucide="check" class="w-3.5 h-3.5"></i>
                                         <span>0 RWF</span>
                                     </span>
                                 @else
-                                    <span class="font-mono font-bold text-rose-600 dark:text-rose-400 text-sm">
+                                    <span class="font-mono font-bold text-rose-600 dark:text-rose-400 text-xs tabular-nums">
                                         {{ $fmt0($remaining) }}
                                     </span>
                                     <span class="text-[10px] font-medium text-slate-400 ml-0.5">RWF</span>
@@ -472,7 +477,7 @@
                             </td>
 
                             {{-- Due Date & Alerts --}}
-                            <td class="py-3 px-4 whitespace-nowrap">
+                            <td class="py-2.5 px-3 whitespace-nowrap">
                                 <div class="text-slate-700 dark:text-slate-300 font-medium">
                                     {{ optional($loan->due_date)->format('M d, Y') ?? '—' }}
                                 </div>
@@ -494,14 +499,14 @@
                             </td>
 
                             {{-- Status --}}
-                            <td class="py-3 px-4 text-center whitespace-nowrap">
+                            <td class="py-2.5 px-3 text-center whitespace-nowrap">
                                 @if($loan->status === 'paid')
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
                                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                         <span>Paid</span>
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60">
                                         <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                                         <span>Pending</span>
                                     </span>
@@ -509,14 +514,14 @@
                             </td>
 
                             {{-- Actions --}}
-                            <td class="py-3 px-4 text-right whitespace-nowrap">
-                                <div class="flex items-center justify-end gap-1">
+                            <td class="py-2.5 px-3 text-right whitespace-nowrap">
+                                <div class="inline-flex items-center justify-end gap-0.5">
                                     {{-- View Details --}}
                                     @can('loans.view')
                                         <a href="{{ route('loans.show', $loan) }}"
-                                           class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                                           class="p-1 rounded-md text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                                            title="View Details">
-                                            <i data-lucide="eye" class="w-4 h-4"></i>
+                                            <i data-lucide="eye" class="w-3.5 h-3.5"></i>
                                         </a>
                                     @endcan
 
@@ -524,7 +529,7 @@
                                     @if($loan->status !== 'paid')
                                         @can('loans.view')
                                             <a href="{{ route('loan-payments.create', $loan) }}"
-                                               class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition-colors"
+                                               class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition-colors mx-0.5"
                                                title="Record Payment">
                                                 <i data-lucide="plus" class="w-3 h-3"></i>
                                                 <span>Pay</span>
@@ -535,9 +540,9 @@
                                     {{-- Edit --}}
                                     @can('loans.edit')
                                         <a href="{{ route('loans.edit', $loan) }}"
-                                           class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                                           class="p-1 rounded-md text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                                            title="Edit Loan">
-                                            <i data-lucide="pencil" class="w-4 h-4"></i>
+                                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                                         </a>
                                     @endcan
 
@@ -547,10 +552,10 @@
                                             @csrf
                                             @method('DELETE')
                                             <button type="button"
-                                                    class="p-1.5 rounded-lg text-rose-500 hover:text-rose-700 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
+                                                    class="p-1 rounded-md text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
                                                     title="Delete Loan"
                                                     @click="$store.confirm.openWith($el.closest('form'), '#{{ $loan->id }} ({{ $loan->type === 'given' ? ($loan->customer->name ?? 'Customer') : ($loan->supplier->name ?? 'Supplier') }})')">
-                                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                                             </button>
                                         </form>
                                     @endcan
@@ -585,16 +590,16 @@
                 @if($collection->count() > 0)
                     <tfoot class="bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200/80 dark:border-slate-800 font-semibold text-xs">
                         <tr>
-                            <td colspan="3" class="py-3 px-4 text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[11px]">
+                            <td colspan="3" class="py-2.5 px-3 text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[11px]">
                                 Current Page Totals ({{ $collection->count() }} rows)
                             </td>
-                            <td class="py-3 px-4 text-right font-mono text-slate-900 dark:text-slate-100 font-bold whitespace-nowrap">
+                            <td class="py-2.5 px-3 text-right font-mono text-slate-900 dark:text-slate-100 font-bold whitespace-nowrap">
                                 {{ $fmt0($pageAmountTotal) }} <span class="text-[10px] text-slate-400 font-sans">RWF</span>
                             </td>
-                            <td class="py-3 px-4 text-right font-mono text-slate-800 dark:text-slate-200 font-bold whitespace-nowrap">
+                            <td class="py-2.5 px-3 text-right font-mono text-slate-800 dark:text-slate-200 font-bold whitespace-nowrap">
                                 {{ $fmt0($pagePaidTotal) }} <span class="text-[10px] text-slate-400 font-sans">RWF</span>
                             </td>
-                            <td class="py-3 px-4 text-right font-mono font-bold whitespace-nowrap {{ $pageRemainingTotal > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400' }}">
+                            <td class="py-2.5 px-3 text-right font-mono font-bold whitespace-nowrap {{ $pageRemainingTotal > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400' }}">
                                 {{ $fmt0($pageRemainingTotal) }} <span class="text-[10px] text-slate-400 font-sans">RWF</span>
                             </td>
                             <td colspan="3"></td>

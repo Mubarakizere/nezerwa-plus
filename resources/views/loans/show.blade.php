@@ -53,16 +53,20 @@
             @endif
         </h1>
 
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap items-center gap-2">
             @can('loans.view')
-                <a href="{{ route('loans.index') }}" class="btn btn-secondary text-sm flex items-center gap-1">
-                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Back
+                <a href="{{ route('loans.index') }}"
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-lg shadow-2xs hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-slate-400"></i>
+                    <span>Back</span>
                 </a>
             @endcan
 
             @can('loans.edit')
-                <a href="{{ route('loans.edit', $loan) }}" class="btn btn-outline text-sm flex items-center gap-1">
-                    <i data-lucide="edit-3" class="w-4 h-4"></i> Edit
+                <a href="{{ route('loans.edit', $loan) }}"
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-lg shadow-2xs hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                    <i data-lucide="edit-3" class="w-3.5 h-3.5 text-slate-400"></i>
+                    <span>Edit</span>
                 </a>
             @endcan
 
@@ -71,8 +75,10 @@
                 @can('loans.mark-paid')
                     <form action="{{ route('loans.markPaid', $loan) }}" method="POST" class="inline">
                         @csrf
-                        <button type="submit" class="btn btn-success text-sm flex items-center gap-1">
-                            <i data-lucide="check-circle" class="w-4 h-4"></i> Mark Paid
+                        <button type="submit"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-2xs transition-colors">
+                            <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+                            <span>Mark Paid</span>
                         </button>
                     </form>
                 @endcan
@@ -82,8 +88,10 @@
                 @can('loans.recalculate')
                     <form action="{{ route('loans.recalculate', $loan) }}" method="POST" class="inline">
                         @csrf
-                        <button type="submit" class="btn btn-outline text-sm flex items-center gap-1">
-                            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Recalculate
+                        <button type="submit"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-lg shadow-2xs hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-slate-400"></i>
+                            <span>Recalculate</span>
                         </button>
                     </form>
                 @endcan
@@ -95,8 +103,9 @@
                     @method('DELETE')
                     <button type="button"
                             @click="$store.confirm.openWith($el.closest('form'))"
-                            class="btn btn-danger text-sm flex items-center gap-1">
-                        <i data-lucide="trash-2" class="w-4 h-4"></i> Delete
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 hover:bg-rose-100 dark:hover:bg-rose-900/40 rounded-lg transition-colors">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        <span>Delete</span>
                     </button>
                 </form>
             @endcan
@@ -117,30 +126,37 @@
     @endif
 
     {{-- Summary Cards --}}
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-4">
-            <div class="text-xs text-gray-500 dark:text-gray-400">Total Amount</div>
-            <div class="mt-1 text-2xl font-semibold text-gray-900 dark:text-gray-100">{{ number_format($amount, 2) }}</div>
-        </div>
-        <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-4">
-            <div class="text-xs text-gray-500 dark:text-gray-400">Total Paid</div>
-            <div class="mt-1 text-2xl font-semibold text-green-600 dark:text-green-400">{{ number_format($paid, 2) }}</div>
-        </div>
-        <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-4">
-            <div class="text-xs text-gray-500 dark:text-gray-400">Remaining</div>
-            <div class="mt-1 text-2xl font-semibold {{ $remaining > 0 ? 'text-red-600 dark:text-red-400' : 'text-green-600 dark:text-green-400' }}">
-                {{ number_format($remaining, 2) }}
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="min-w-0 overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-3.5 sm:p-4 shadow-2xs">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Amount</div>
+            <div class="mt-1.5 flex items-baseline flex-wrap gap-x-1 text-lg sm:text-xl font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100">
+                <span>{{ number_format($amount, 2) }}</span>
+                <span class="text-[11px] font-sans font-medium text-slate-400">RWF</span>
             </div>
         </div>
-        <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-4">
-            <div class="text-xs text-gray-500 dark:text-gray-400">Due Date</div>
-            <div class="mt-1 text-lg font-medium text-gray-900 dark:text-gray-100">
+        <div class="min-w-0 overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-3.5 sm:p-4 shadow-2xs">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Paid</div>
+            <div class="mt-1.5 flex items-baseline flex-wrap gap-x-1 text-lg sm:text-xl font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
+                <span>{{ number_format($paid, 2) }}</span>
+                <span class="text-[11px] font-sans font-medium text-slate-400">RWF</span>
+            </div>
+        </div>
+        <div class="min-w-0 overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-3.5 sm:p-4 shadow-2xs">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Remaining</div>
+            <div class="mt-1.5 flex items-baseline flex-wrap gap-x-1 text-lg sm:text-xl font-bold font-mono tabular-nums {{ $remaining > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400' }}">
+                <span>{{ number_format($remaining, 2) }}</span>
+                <span class="text-[11px] font-sans font-medium text-slate-400">RWF</span>
+            </div>
+        </div>
+        <div class="min-w-0 overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-3.5 sm:p-4 shadow-2xs">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Due Date</div>
+            <div class="mt-1.5 text-base sm:text-lg font-semibold text-slate-900 dark:text-slate-100">
                 {{ $dueDate?->format('Y-m-d') ?? '—' }}
             </div>
             @if($isOverdue)
-                <div class="mt-1 text-xs font-medium text-red-600 dark:text-red-400">Overdue {{ abs($dueDiff) }}d</div>
+                <div class="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">Overdue {{ abs($dueDiff) }}d</div>
             @elseif($isDueSoon)
-                <div class="mt-1 text-xs font-medium text-orange-600 dark:text-orange-400">Due in {{ $dueDiff }}d</div>
+                <div class="mt-1 text-xs font-medium text-amber-600 dark:text-amber-400">Due in {{ $dueDiff }}d</div>
             @endif
         </div>
     </section>
@@ -258,12 +274,14 @@
             <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Payment History</h3>
             @if($loan->status !== 'paid')
                 @can('loans.view') {{-- payments are under loans.view middleware --}}
-                    <a href="{{ route('loan-payments.create', $loan) }}" class="btn btn-success text-xs">
-                        <i data-lucide="plus" class="w-4 h-4"></i> Add Payment
+                    <a href="{{ route('loan-payments.create', $loan) }}"
+                       class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-2xs transition-colors">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        <span>Add Payment</span>
                     </a>
                 @endcan
             @else
-                <span class="px-3 py-1 bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 text-sm rounded-md">
+                <span class="px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 text-xs font-medium rounded-lg">
                     Loan fully paid
                 </span>
             @endif
@@ -353,10 +371,10 @@
         <p class="text-gray-600 dark:text-gray-300 text-sm mb-6">
             Are you sure you want to delete this loan? This will also remove related payments.
         </p>
-        <div class="flex justify-end gap-3">
-            <button type="button" class="btn btn-outline" @click="$store.confirm.open=false">Cancel</button>
+        <div class="flex justify-end gap-2.5">
+            <button type="button" class="px-3.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-lg transition-colors" @click="$store.confirm.open=false">Cancel</button>
             @can('loans.delete')
-                <button type="button" class="btn btn-danger"
+                <button type="button" class="px-3.5 py-1.5 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg shadow-2xs transition-colors"
                         @click="$store.confirm.submitEl?.submit(); $store.confirm.open=false;">
                     Delete
                 </button>
