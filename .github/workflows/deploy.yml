@@ -1,0 +1,89 @@
+name: Deploy to Production (cPanel SSH)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check SSH deploy secrets
+        id: check
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+        run: |
+          if [ -n "$SSH_HOST" ] && [ -n "$SSH_USER" ] && { [ -n "$SSH_KEY" ] || [ -n "$SSH_PASSWORD" ]; }; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Auto-deploy skipped: configure SSH_HOST, SSH_USER, and SSH_KEY (or SSH_PASSWORD) in GitHub Repository Settings -> Secrets and variables -> Actions."
+          fi
+
+      - name: Deploy over SSH
+        if: steps.check.outputs.ready == 'true'
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          set -euo pipefail
+
+          PORT="${SSH_PORT:-22}"
+          TARGET_PATH="${DEPLOY_PATH:-stockcenterapp.rw}"
+
+          read -r -d '' REMOTE_SCRIPT <<'EOF' || true
+          set -euo pipefail
+          export PATH="$HOME/bin:$HOME/.local/bin:/opt/cpanel/composer/bin:/usr/local/bin:$PATH"
+          TARGET_DIR="${1:-stockcenterapp.rw}"
+          TARGET_DIR="${TARGET_DIR/#\~\//$HOME/}"
+          cd "$TARGET_DIR"
+
+          git fetch origin main
+          git pull --ff-only origin main
+
+          if command -v composer >/dev/null 2>&1; then
+            composer install --no-dev --optimize-autoloader --no-interaction
+          fi
+
+          php artisan migrate --force
+          if [ ! -L public/storage ]; then
+            php artisan storage:link || true
+          fi
+          php artisan optimize:clear
+          chmod -R 775 storage bootstrap/cache || true
+          echo "Deployed commit: $(git rev-parse --short HEAD)"
+          EOF
+
+          if [ -n "$SSH_KEY" ]; then
+            mkdir -p ~/.ssh
+            printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+            chmod 600 ~/.ssh/deploy_key
+            trap 'rm -f ~/.ssh/deploy_key' EXIT
+            printf '%s\n' "$REMOTE_SCRIPT" | ssh -i ~/.ssh/deploy_key \
+              -o StrictHostKeyChecking=accept-new \
+              -p "$PORT" \
+              "${SSH_USER}@${SSH_HOST}" \
+              bash -s -- "$TARGET_PATH"
+          else
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq sshpass
+            printf '%s\n' "$REMOTE_SCRIPT" | sshpass -p "$SSH_PASSWORD" ssh \
+              -o StrictHostKeyChecking=accept-new \
+              -p "$PORT" \
+              "${SSH_USER}@${SSH_HOST}" \
+              bash -s -- "$TARGET_PATH"
+          fi
