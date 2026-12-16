@@ -64,6 +64,15 @@
                 </button>
             @endif
 
+            @can('loans.view')
+                <a href="{{ route('loans.tracker', ['party_type' => 'customer', 'party_id' => $customer->id]) }}"
+                   class="btn btn-outline text-sm flex items-center gap-1.5"
+                   title="Open 1-Page Loan Repayment Tracker & Excel Export">
+                    <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i>
+                    <span>Loan Tracker &amp; Excel</span>
+                </a>
+            @endcan
+
             <a href="{{ route('reports.customers.statement.pdf', ['customer_id' => $customer->id]) }}"
                target="_blank"
                class="btn btn-outline text-sm flex items-center gap-1.5"

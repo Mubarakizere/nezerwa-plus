@@ -95,6 +95,17 @@ class LoanPaymentController extends Controller
             }
         });
 
+        if ($request->input('redirect_to') === 'loans.tracker') {
+            $partyType = ($loan->customer_id && ($loan->type === 'given' || !$loan->supplier_id)) ? 'customer' : 'supplier';
+            $partyId   = $partyType === 'customer' ? $loan->customer_id : $loan->supplier_id;
+
+            if ($partyId) {
+                return redirect()
+                    ->route('loans.tracker', ['party_type' => $partyType, 'party_id' => $partyId])
+                    ->with('success', 'Payment recorded successfully.');
+            }
+        }
+
         return redirect()->route('loans.show', $loan)
             ->with('success', 'Payment recorded successfully.');
     } catch (\Throwable $e) {

@@ -54,12 +54,30 @@
         </h1>
 
         <div class="flex flex-wrap items-center gap-2">
+            @php
+                $trackerPartyType = ($loan->customer_id && ($loan->type === 'given' || !$loan->supplier_id)) ? 'customer' : ($loan->supplier_id ? 'supplier' : null);
+                $trackerPartyId   = $trackerPartyType === 'customer' ? $loan->customer_id : $loan->supplier_id;
+            @endphp
             @can('loans.view')
                 <a href="{{ route('loans.index') }}"
                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-lg shadow-2xs hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
                     <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-slate-400"></i>
                     <span>Back</span>
                 </a>
+
+                @if($trackerPartyType && $trackerPartyId)
+                    <a href="{{ route('loans.tracker', ['party_type' => $trackerPartyType, 'party_id' => $trackerPartyId]) }}"
+                       class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 rounded-lg shadow-2xs hover:bg-indigo-100 dark:hover:bg-indigo-900/40 transition-colors">
+                        <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                        <span>Full Repayment Page</span>
+                    </a>
+
+                    <a href="{{ route('loans.tracker.export-excel', ['party_type' => $trackerPartyType, 'party_id' => $trackerPartyId, 'loan_id' => $loan->id]) }}"
+                       class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 rounded-lg shadow-2xs hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition-colors">
+                        <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+                        <span>Excel (Formulas)</span>
+                    </a>
+                @endif
             @endcan
 
             @can('loans.edit')

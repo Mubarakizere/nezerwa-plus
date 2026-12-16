@@ -10,6 +10,7 @@ use App\Http\Controllers\DebitCreditController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\LoanController;
 use App\Http\Controllers\LoanPaymentController;
+use App\Http\Controllers\LoanTrackerController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PurchaseController;
@@ -354,6 +355,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     |--------------------------------------------------------------------------
     */
     Route::middleware('permission:loans.view')->group(function () {
+
+        // One-page Loan Repayment Tracker & Formula-Driven Excel Export (before {loan} resource)
+        Route::get('loans/tracker', [LoanTrackerController::class, 'index'])
+            ->name('loans.tracker');
+
+        Route::get('loans/tracker/export-excel', [LoanTrackerController::class, 'exportExcel'])
+            ->name('loans.tracker.export-excel');
 
         // Core resource
         Route::resource('loans', LoanController::class)

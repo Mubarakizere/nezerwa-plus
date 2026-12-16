@@ -238,9 +238,16 @@
                         @can('loans.view')
                             <a href="{{ route('loans.index') }}"
                                class="flex items-center px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors
-                                      {{ request()->routeIs('loans.*') ? 'bg-indigo-600/15 text-indigo-300 font-semibold' : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/50' }}">
-                                <i data-lucide="hand-coins" class="w-3.5 h-3.5 mr-2 {{ request()->routeIs('loans.*') ? 'text-indigo-400' : 'text-slate-400' }}"></i>
+                                      {{ request()->routeIs('loans.*') && !request()->routeIs('loans.tracker*') ? 'bg-indigo-600/15 text-indigo-300 font-semibold' : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/50' }}">
+                                <i data-lucide="hand-coins" class="w-3.5 h-3.5 mr-2 {{ request()->routeIs('loans.*') && !request()->routeIs('loans.tracker*') ? 'text-indigo-400' : 'text-slate-400' }}"></i>
                                 Loans
+                            </a>
+
+                            <a href="{{ route('loans.tracker') }}"
+                               class="flex items-center px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors
+                                      {{ request()->routeIs('loans.tracker*') ? 'bg-indigo-600/15 text-indigo-300 font-semibold' : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/50' }}">
+                                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 mr-2 {{ request()->routeIs('loans.tracker*') ? 'text-indigo-400' : 'text-slate-400' }}"></i>
+                                Loan Repayments
                             </a>
 
                             <a href="{{ route('item-loans.index') }}"

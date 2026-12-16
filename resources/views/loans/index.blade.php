@@ -45,6 +45,14 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
+            @can('loans.view')
+                <a href="{{ route('loans.tracker') }}"
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 rounded-lg shadow-2xs hover:bg-indigo-100 dark:hover:bg-indigo-900/40 transition-colors">
+                    <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+                    <span>1-Page Repayments &amp; Excel</span>
+                </a>
+            @endcan
+
             @canany(['loans.export', 'loans.view'])
                 <a href="{{ route('loans.export.csv', request()->query()) }}"
                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-lg shadow-2xs hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
@@ -418,9 +426,17 @@
                                             <i data-lucide="user" class="w-3.5 h-3.5"></i>
                                         </div>
                                         <div class="min-w-0">
-                                            <div class="font-semibold text-slate-800 dark:text-slate-200 truncate" title="{{ $loan->customer->name ?? 'Direct Client' }}">
-                                                {{ $loan->customer->name ?? 'Direct Client' }}
-                                            </div>
+                                            @if($loan->customer_id)
+                                                <a href="{{ route('loans.tracker', ['party_type' => 'customer', 'party_id' => $loan->customer_id]) }}"
+                                                   class="block font-semibold text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 truncate"
+                                                   title="View all-time repayment page for {{ $loan->customer->name ?? 'Direct Client' }}">
+                                                    {{ $loan->customer->name ?? 'Direct Client' }}
+                                                </a>
+                                            @else
+                                                <div class="font-semibold text-slate-800 dark:text-slate-200 truncate" title="{{ $loan->customer->name ?? 'Direct Client' }}">
+                                                    {{ $loan->customer->name ?? 'Direct Client' }}
+                                                </div>
+                                            @endif
                                             <div class="text-[10px] text-slate-400 uppercase tracking-wider">Customer</div>
                                         </div>
                                     </div>
@@ -430,9 +446,17 @@
                                             <i data-lucide="truck" class="w-3.5 h-3.5"></i>
                                         </div>
                                         <div class="min-w-0">
-                                            <div class="font-semibold text-slate-800 dark:text-slate-200 truncate" title="{{ $loan->supplier->name ?? 'Direct Supplier' }}">
-                                                {{ $loan->supplier->name ?? 'Direct Supplier' }}
-                                            </div>
+                                            @if($loan->supplier_id)
+                                                <a href="{{ route('loans.tracker', ['party_type' => 'supplier', 'party_id' => $loan->supplier_id]) }}"
+                                                   class="block font-semibold text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 truncate"
+                                                   title="View all-time repayment page for {{ $loan->supplier->name ?? 'Direct Supplier' }}">
+                                                    {{ $loan->supplier->name ?? 'Direct Supplier' }}
+                                                </a>
+                                            @else
+                                                <div class="font-semibold text-slate-800 dark:text-slate-200 truncate" title="{{ $loan->supplier->name ?? 'Direct Supplier' }}">
+                                                    {{ $loan->supplier->name ?? 'Direct Supplier' }}
+                                                </div>
+                                            @endif
                                             <div class="text-[10px] text-slate-400 uppercase tracking-wider">Supplier</div>
                                         </div>
                                     </div>

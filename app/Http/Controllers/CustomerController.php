@@ -238,6 +238,12 @@ class CustomerController extends Controller
                 }
             });
 
+            if ($request->input('redirect_to') === 'loans.tracker') {
+                return redirect()
+                    ->route('loans.tracker', ['party_type' => 'customer', 'party_id' => $customer->id])
+                    ->with('success', 'Payment of ' . number_format($amountToPay, 2) . ' recorded successfully.');
+            }
+
             return redirect()->route('customers.show', $customer)
                 ->with('success', 'Payment of ' . number_format($amountToPay, 2) . ' recorded successfully.');
         } catch (\Throwable $e) {
